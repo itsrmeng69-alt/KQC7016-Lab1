@@ -1,0 +1,66 @@
+import requests
+from bs4 import BeautifulSoup
+
+URL = "https://quotes.toscrape.com/"
+
+page = requests.get(URL)
+
+#print("\n***Page***")
+#print(page.text)
+#print("***END***")
+
+soup = BeautifulSoup(page.content, "html.parser")
+
+#print ("\n***Soup***")
+#print(soup)
+#print("***END***")
+
+results = soup.find(class_="container")
+
+#print ("\n***results***")
+#print(results.prettify())
+#print("***END***")
+
+print ("\n***Quote Element***")
+quote_elements = results.find_all("div", class_="quote")
+for quote_element in quote_elements:
+    text_element = quote_element.find("span", class_="text")
+    author_element = quote_element.find("small", class_="author")
+    tag_element = quote_element.find("a", class_="tag")
+    
+    print(text_element)
+    print(author_element)
+    print(tag_element)
+    print()
+    print(text_element.text)
+    print(author_element.text)
+    print(tag_element.text)
+    print()
+    print(text_element.text.strip())
+    print(author_element.text.strip())
+    print(tag_element.text.strip())
+    print()
+
+print("***END***")
+
+print ("\n***Life Quote Element***")
+
+life_quotes = results.find_all("span", string=lambda text: "life" in text.lower())
+
+print("Number of elements: ", len(life_quotes))
+
+life_quote_elements = [
+    span_element.parent.parent for span_element in life_quotes
+]
+
+for quote_element in life_quote_elements:
+    text_element = quote_element.find("span", class_="text")
+    author_element = quote_element.find("small", class_="author")
+    tag_element = quote_element.find("a", class_="tag")
+    
+    print(text_element.text.strip())
+    print(author_element.text.strip())
+    print(tag_element.text.strip())
+    print()
+
+print("***END***")
